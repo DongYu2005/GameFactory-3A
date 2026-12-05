@@ -12,9 +12,11 @@
   <img src="https://img.shields.io/badge/Assets-Image%20%7C%203D%20%7C%20Motion%20%7C%20Audio%20%7C%20CG%20Video-00897b?style=flat-square" alt="资产能力覆盖" />
 </p>
 
-> **📚 新报告即将开源 — 我们即将开源几份新的报告，敬请期待。**
->
-> **🚀 重磅升级预告 — 我们即将对仓库进行重大更新与简化，适配 Astra、ops5.5 等能力强大的模型。**
+> **📚 新报告：[3AGameFactory-VFX](docs/GameFactory3A-VFX/README.md) — 从文本和视频恢复可执行的特效树，编译为 Unreal Engine、Unity、Godot 中的原生实时特效。**
+
+> **📚 新报告：[3AGameFactory-GameBench](docs/GameFactory3A-GameBench/README.md) — 从白模构建、资产生成到资产集成与优化，评估大语言模型的真实游戏开发能力。**
+
+> **📚 新报告：[3AGameFactory-Motion](docs/GameFactory3A-Motion/README.md) — 面向多样化 3D 资产的智能体绑骨与可靠的复杂动作生成。更多报告即将开源，敬请期待。**
 
 # 3AGameFactory
 
@@ -260,6 +262,33 @@ GameFactory-3A/
   year         = {2026},
   howpublished = {\url{https://github.com/OpenDCAI/GameFactory-3A}},
   note         = {Open-source software repository}
+}
+
+@article{zeng2026gamefactory3amotion,
+  title   = {3AGameFactory-Motion: Agentic Rigging and Reliable Complex Motion Generation for Diverse 3D Assets},
+  author  = {Zeng, Bohan and Zhu, Kaixin and Yang, Yifan and Yu, Dongge and Wu, Zihao and Dai, Yifan and Liu, Zhou and Niu, Junbo and Ma, Xiaochen and Ge, Shiran and Meng, Zimo and Liang, Junzhu and Zhang, Huanyao and Liu, Jinhang and Xiao, Tianqi and Zhang, Jinhao and Bai, Tianyi and Zeng, Zhixiong and Zhao, Penghao and Peng, Yuanbo and Zhang, Key and Zhang, Wentao},
+  journal = {arXiv preprint arXiv:2611.30013},
+  year    = {2026}
+}
+
+@misc{yang20263agamefactorygamebenchbenchmarkevaluatingllms,
+  title         = {3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities},
+  author        = {Yang, Yifan and Zeng, Bohan and Zhu, Kaixin and Xiao, Tianqi and Yan, Yuanyi and Liu, Jinhang and Yu, Dongge and Liu, Zhou and Shen, Chengyu and Su, Zeli and Chang, Mingkun and Hua, Daili and Wu, Zihao and Dai, Yifan and Wang, Yuran and Tong, Chengzhuo and Liang, Hao and Ma, Xiaochen and An, Ruichuan and Zhang, Sheng and Wong, Zhen Hao and Chen, Mingrui and Shi, Yang and Gao, Hongcheng and Chang, Heng and Zhang, Jinhao and Bai, Tianyi and Zeng, Zeno and Zhao, Penghao and Peng, Yuanbo and Zhang, Key and Zhao, Qihui and Zhang, Wentao},
+  year          = {2026},
+  eprint        = {2612.01413},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.01413}
+}
+
+@misc{yu2026inversevfx,
+  title         = {3AGameFactory-VFX: Recovering Executable Effect Trees from Text and Video},
+  author        = {Yu, Dongge and Wang, Yuran and Zeng, Bohan and Zhu, Kaixin and Zhang, Sheng and Yang, Yifan and Liu, Zhou and Hua, Daili and Dai, Yifan and Li, Bozhou and Wu, Zihao and Tong, Chengzhuo and Zeng, Kai and An, Ruichuan and Chen, Xinlong and Shi, Yang and Ding, Yue and Ji, Yiyan and Chang, Heng and Zhang, Yuanxing and Zhang, Wentao},
+  year          = {2026},
+  eprint        = {2612.03822},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.03822}
 }
 ```
 
