@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Assets-Image%20%7C%203D%20%7C%20Motion%20%7C%20Audio%20%7C%20CG%20Video-00897b?style=flat-square" alt="Asset coverage" />
 </p>
 
-> **📚 New report: [3AGameFactory-VFX](docs/GameFactory3A-VFX/README.md) — recovering executable effect trees from text and video.**
+> **📚 New report: [3AGameFactory-VFX](docs/GameFactory3A-VFX/README.md) — recovering executable effect trees from text and video, compiled into native real-time VFX in Unreal Engine, Unity, and Godot.**
 >
 > **📚 New report: [3AGameFactory-GameBench](docs/GameFactory3A-GameBench/README.md) — evaluating LLMs' real-world game development capabilities across whitebox construction, asset generation, and integration and refinement.**
 >

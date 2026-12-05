@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Assets-Image%20%7C%203D%20%7C%20Motion%20%7C%20Audio%20%7C%20CG%20Video-00897b?style=flat-square" alt="资产能力覆盖" />
 </p>
 
-> **📚 新报告：[3AGameFactory-VFX](docs/GameFactory3A-VFX/README.md) — 从文本和视频恢复可执行的特效树。**
+> **📚 新报告：[3AGameFactory-VFX](docs/GameFactory3A-VFX/README.md) — 从文本和视频恢复可执行的特效树，编译为 Unreal Engine、Unity、Godot 中的原生实时特效。**
 
 > **📚 新报告：[3AGameFactory-GameBench](docs/GameFactory3A-GameBench/README.md) — 从白模构建、资产生成到资产集成与优化，评估大语言模型的真实游戏开发能力。**
 

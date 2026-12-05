@@ -7,41 +7,67 @@
 
 ## Overview
 
-Real-time visual effects (VFX) are everywhere in games and film, but generating them is still hard. Video generators output pixels that cannot be edited in an engine, and LLMs that write engine code face a vast interface in which errors often pass silently.
+A fireball that leaves a scorched crater, a shield dome that ripples when it is hit: real-time visual effects (VFX) fill games and film, and almost all of them are still built by hand. Video generators output pixels that cannot be edited or loaded into an engine, and LLMs that write engine code face a vast interface in which code that compiles may still render nothing.
 
-We cast effect generation as an inverse problem: given a text description and, optionally, frames sampled from a reference video, recover an **effect tree**. The tree is a closed-vocabulary program, and a deterministic executor compiles it into a native effect in Unreal Engine, Unity, or Godot.
+**3AGameFactory-VFX** generates an effect as an **effect tree**: a compact, closed-vocabulary program that a deterministic executor compiles into a native effect in Unreal Engine, Unity, or Godot. Given a text description and, optionally, frames from a reference video, a model writes the tree and the executor does the rest.
 
-This work has four parts:
+- **Native and editable.** The result is a real engine effect built from particles, meshes, materials, timing curves and screen post-processing, not a video. Every field of the tree can be edited afterwards.
+- **One tree, three engines.** The same tree file compiles in Unreal Engine, Unity and Godot. Another engine needs a new executor, with no change to the model, its training data or the prompts.
+- **Efficient for frontier agents.** Agents that have never seen the representation match or even exceed their own native results when they write trees, in about a quarter of the model time, and deliver every prompt.
+- **Learnable.** The tree is a supervised target. A render-in-the-loop data engine grows 384 hand-reproduced tutorial effects into 14,064 paired trees, videos and descriptions, and fine-tuning a 9B open LLM on them raises element F1 on held-out effects from 0.15 to 0.67.
+- **Measured on video only.** VFX-Bench has 486 prompts with 6,001 frozen checklist items. Judges see only the rendered video, so tree writers, coding agents, native agent products and video generators are compared on the same footing.
 
-- **Effect tree and executors.** The tree describes an effect as elements, each with a role, a temporal envelope, a spawn pattern, a motion and an appearance carrier, whose leaves are engine primitives and asset references. One executor per engine compiles the same tree file and reports unsupported nodes and missing assets instead of failing silently.
-- **Data engine.** A render-in-the-loop sampler recombines 384 hand-reproduced tutorial effects into 14,064 paired trees, rendered videos and descriptions, with a quality gate on every render.
-- **VFX-Bench.** 486 prompts in five categories (particles, meshes, simulated fluids, compositions, post-processing) with about 6,000 frozen checklist items. Every system delivers a 3 s video on the same stage, and the judges see only that video, so tree-writing models, coding agents, native agent products and video generators are compared on the same footing.
-- **A learned tree writer.** An open LLM (Qwen3.5-9B + LoRA) is fine-tuned to write effect trees under a grammar constraint.
-
-The same frontier agent, delivering the same prompts in three forms (VFX-Bench small set, 144 prompts, text condition):
+The same frontier agent delivers the same 144 VFX-Bench prompts in three forms. Writing a tree matches the agent's own native result, or exceeds it, in about a quarter of the model time, with every prompt delivered:
 
 | Agent · form | Checklist accuracy | Prompts delivered | Median minutes per prompt |
 |---|---|---|---|
-| Opus 5.5 · effect tree | 0.75 | **100%** | **3.5** |
+| **Opus 5.5 · effect tree** | 0.75 | **100%** | **3.5** |
 | Opus 5.5 · UE code | 0.74 | 98% | about 12 |
 | Opus 5.5 · native agent | **0.77** | **100%** | about 13 |
-| gpt-6.1-sol · effect tree | **0.69** | **100%** | **2.4** |
+| **gpt-6.1-sol · effect tree** | **0.69** | **100%** | **2.4** |
 | gpt-6.1-sol · UE code | 0.29 | 68% | about 10 |
 | gpt-6.1-sol · native agent | 0.57 | 90% | about 10 |
 
-Writing a tree matches the agent's own native result, or exceeds it, in about a quarter of the model time, and it delivers every prompt.
+No agent has seen the effect tree before, whereas engine code is common in pretraining data. A third agent, gpt-6-astra, shows the same pattern: 0.68 with trees against 0.50 as a native agent.
 
-What fine-tuning adds to a 9B model:
+Because the tree is a supervised target, a small open model can learn its structure. On 315 held-out effects:
 
-| System | Element F1 on held-out effects | VFX-Bench checklist accuracy |
-|---|---|---|
-| Qwen3.5-9B without fine-tuning (3 examples, same grammar and assembly) | 0.15 | 0.03 |
-| Nearest training tree (retrieval) | 0.50 | 0.08 |
-| **Qwen3.5-9B + LoRA (ours)** | **0.67** | **0.17** |
+| System | Element F1 |
+|---|---|
+| Qwen3.5-9B without fine-tuning (3 in-context examples, same grammar and assembly) | 0.15 |
+| Nearest training tree (retrieval) | 0.50 |
+| **Qwen3.5-9B + LoRA (ours)** | **0.67** |
 
-Element F1 is measured on 315 rendered held-out trees; checklist accuracy on the 144-prompt small set. The tree structure is learnable by a small model, which does not yet approach frontier agents (0.75). The same 144 trees compiled by the UE, Unity and Godot executors score 0.19, 0.16 and 0.20 under one judge, with no significant difference between engines.
+Every tree written by the fine-tuned model compiles and renders in Unreal Engine, and reference frames raise element F1 by a further 0.08. Its 144 trees for VFX-Bench also compile in Unity (143 of 144) and Godot (all 144), and score with no significant difference between the three engines under one judge.
 
-See the [paper](https://arxiv.org/abs/2612.03822) for the full tables, ablations, cross-engine details and the comparison with effect-video generation.
+See the [paper](https://arxiv.org/abs/2612.03822) for the full tables, the reference-video condition, ablations, cross-engine details and limitations.
+
+## What an effect tree looks like
+
+A tree lists elements. Each element has a role, a temporal envelope, a spawn pattern, a motion and an appearance carrier, and its leaves are engine primitives and asset references. One element of a released seed tree (`data/seed_trees/trees/tree_gap_particle_cloud.json`, reformatted):
+
+```json
+{
+  "id": "cloud", "role": "main_form", "kind": "particle", "space": "local",
+  "phase": {"trigger": "loop",
+            "envelope": {"start": 0.0, "appearance": 0.8, "climax": 0.4, "sustain": 3.0,
+                         "dissipation": 0.4, "curve": "ease_out", "cycle": 0.0}},
+  "spawn": {"rates": [{"technique": "constant", "per_second": 260, "lifetime": 2.6}],
+            "topology": [{"technique": "sphere", "params": {"radius": 0.5, "center": [0, 1.2, 0]}}]},
+  "motion": [{"technique": "velocity_direction", "params": {"radial": 0.25}},
+             {"technique": "drag", "params": {"strength": 0.7}},
+             {"technique": "turbulence", "params": {"strength": 0.25}}],
+  "carriers": [{"topology": "billboard",
+                "appearance": {"lighting": "unlit", "blend": "additive",
+                               "techniques": [{"technique": "noise_mask",
+                                               "params": {"texture": "bank:glow_point{edge:soft}#07"}}],
+                               "params": {"color": "#72C9FF", "color_to": "#182D55", "intensity": 1.6}},
+                "params": {"size": 0.14}}],
+  "anchor": "none"
+}
+```
+
+The executor resolves references such as `bank:glow_point{edge:soft}#07` against the asset bank, compiles the tree, and reports every field it could not realize.
 
 ## Data and benchmark
 
@@ -55,8 +81,6 @@ The benchmark, the schema and the trees are in the **[Inverse-VFX dataset](https
 | 727 parameter variants of the seeds with descriptions, rendered videos and the list of edits | `data/variants/` |
 | 315 held-out trees with descriptions and rendered videos | `data/holdout/` |
 | 148 openly licensed textures, the public part of the asset bank | `assets/textures/` |
-
-A tree lists elements; each element has a role, a temporal envelope (appearance, climax, sustain, dissipation), a spawn pattern, a motion and an appearance carrier, and its leaves are engine primitives and asset references such as `bank:glow_point{edge:soft}`. The executor resolves the references against the asset bank, compiles the tree, and records unsupported nodes and missing assets in its report.
 
 The executors and the benchmark stage are not part of this release yet. Textures, meshes and effect packs obtained from third parties are used only for rendering and are not redistributed.
 
@@ -84,7 +108,7 @@ The executors and the benchmark stage are not part of this release yet. Textures
 
 ## Evaluation
 
-VFX-Bench has 486 prompts in five main categories and 13 appearance groups, each with a frozen checklist of about twelve atomic items. A system delivers a 3 s video under a shared stage and camera. Two judges from different vendors (qwen3.6-plus and MiniMax-M3) first describe the frames without the prompt, then mark each checklist item, and the two scores are averaged. Checklist accuracy counts undelivered prompts as zero, and executability is reported next to it. Held-out structure is measured by element F1 against ground-truth trees. The definitions are in the paper and its supplementary material.
+Each VFX-Bench prompt has a frozen checklist of about twelve atomic items. A system delivers a 3 s video under a shared stage and camera. Two judges from different vendors (qwen3.6-plus and MiniMax-M3) first describe the frames without the prompt, then mark each checklist item, and the two scores are averaged. Checklist accuracy counts undelivered prompts as zero. Held-out structure is measured by element F1 against ground-truth trees. The definitions are in the paper and its supplementary material.
 
 ## Citation
 
