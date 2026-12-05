@@ -7,7 +7,7 @@
 
 <table>
   <tr>
-    <td width="100%"><video src="https://github.com/user-attachments/assets/f53208d6-5c17-4a5b-b6bc-d99b22adb6a8" width="100%" controls muted playsinline></video></td>
+    <td width="100%"><video src="https://github.com/user-attachments/assets/d7ab9679-fb3c-497a-a248-88993f6242bc" width="100%" controls muted playsinline></video></td>
   </tr>
 </table>
 
