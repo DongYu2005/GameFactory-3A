@@ -5,6 +5,12 @@
   <a href="https://huggingface.co/datasets/dongyu2005/Inverse-VFX"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Inverse--VFX-ffd21e?style=flat-square" alt="Inverse-VFX on Hugging Face" /></a>
 </p>
 
+<table>
+  <tr>
+    <td width="100%"><video src="https://github.com/user-attachments/assets/f53208d6-5c17-4a5b-b6bc-d99b22adb6a8" width="100%" controls muted playsinline></video></td>
+  </tr>
+</table>
+
 ## Overview
 
 A fireball that leaves a scorched crater, a shield dome that ripples when it is hit: real-time visual effects (VFX) fill games and film, and almost all of them are still built by hand. Video generators output pixels that cannot be edited or loaded into an engine, and LLMs that write engine code face a vast interface in which code that compiles may still render nothing.
